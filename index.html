@@ -1,0 +1,1877 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PHVaz Treinador | Alta Performance</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Oswald:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                blue: "#00D2FF",
+                ocean: "#0077B6",
+                gray: "#A9A9A9",
+                dark: "#030303",
+                card: "#0a0a0a",
+              },
+            },
+            fontFamily: {
+              inter: ["Inter", "sans-serif"],
+              oswald: ["Oswald", "sans-serif"],
+            },
+            animation: {
+              "pulse-slow":
+                "pulseSlow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+              "fade-in": "fadeIn 0.5s ease-out forwards",
+            },
+            keyframes: {
+              pulseSlow: {
+                "0%, 100%": { opacity: 1 },
+                "50%": { opacity: 0.5 },
+              },
+              fadeIn: {
+                "0%": { opacity: 0, transform: "translateY(10px)" },
+                "100%": { opacity: 1, transform: "translateY(0)" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background-color: black;
+        color: white;
+        overflow-x: hidden;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #000;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #333;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #00d2ff;
+      }
+
+      /* Animation Classes */
+      .fade-in-up {
+        opacity: 0;
+        transform: translateY(40px);
+        transition:
+          opacity 0.8s ease-out,
+          transform 0.8s ease-out;
+      }
+      .fade-in-right {
+        opacity: 0;
+        transform: translateX(-40px);
+        transition:
+          opacity 0.8s ease-out,
+          transform 0.8s ease-out;
+      }
+      .fade-in-left {
+        opacity: 0;
+        transform: translateX(40px);
+        transition:
+          opacity 0.8s ease-out,
+          transform 0.8s ease-out;
+      }
+      .is-visible {
+        opacity: 1;
+        transform: translate(0, 0);
+      }
+
+      input[type="time"]::-webkit-calendar-picker-indicator {
+        filter: invert(1);
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body class="selection:bg-brand-blue selection:text-black antialiased">
+    <!-- NAVBAR -->
+    <nav
+      id="navbar"
+      class="fixed w-full z-50 transition-all duration-300 bg-transparent py-6"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center"
+      >
+        <a
+          href="#"
+          class="font-oswald text-2xl tracking-wider text-white flex items-center gap-2 z-50 relative"
+        >
+          PH<span class="text-brand-blue">VAZ</span>
+          <span
+            class="text-sm tracking-normal text-brand-gray font-inter hidden sm:block"
+            >TREINADOR</span
+          >
+        </a>
+
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center space-x-8">
+          <a
+            href="#sobre"
+            class="text-sm font-inter text-gray-300 hover:text-brand-blue transition-colors"
+            >Sobre</a
+          >
+          <a
+            href="#planos"
+            class="text-sm font-inter text-gray-300 hover:text-brand-blue transition-colors"
+            >Planos</a
+          >
+          <a
+            href="#avaliacao"
+            class="text-sm font-inter text-gray-300 hover:text-brand-blue transition-colors"
+            >Avaliação</a
+          >
+          <a
+            href="#resultados"
+            class="text-sm font-inter text-gray-300 hover:text-brand-blue transition-colors"
+            >Resultados</a
+          >
+          <a
+            href="#ferramentas"
+            class="text-sm font-inter text-gray-300 hover:text-brand-blue transition-colors"
+            >Ferramentas</a
+          >
+          <button
+            onclick="
+              openWhatsApp(
+                'Olá! Gostaria de agendar uma avaliação e saber mais sobre as consultorias.',
+              )
+            "
+            class="bg-brand-blue text-black font-semibold font-inter px-5 py-2 rounded-full hover:bg-white transition-all shadow-[0_0_15px_rgba(0,210,255,0.3)] hover:shadow-[0_0_25px_rgba(0,210,255,0.6)]"
+          >
+            Agendar Agora
+          </button>
+        </div>
+
+        <!-- Mobile Toggle -->
+        <button id="mobile-menu-btn" class="md:hidden text-white z-50 relative">
+          <i data-lucide="menu" id="icon-menu"></i>
+          <i data-lucide="x" id="icon-close" class="hidden"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div
+        id="mobile-menu"
+        class="fixed inset-0 bg-black/95 backdrop-blur-xl flex-col items-center justify-center space-y-8 hidden md:hidden z-40 transition-opacity"
+      >
+        <a
+          href="#sobre"
+          class="mobile-link text-2xl font-inter text-gray-300 hover:text-brand-blue"
+          >Sobre</a
+        >
+        <a
+          href="#planos"
+          class="mobile-link text-2xl font-inter text-gray-300 hover:text-brand-blue"
+          >Planos</a
+        >
+        <a
+          href="#avaliacao"
+          class="mobile-link text-2xl font-inter text-gray-300 hover:text-brand-blue"
+          >Avaliação</a
+        >
+        <a
+          href="#resultados"
+          class="mobile-link text-2xl font-inter text-gray-300 hover:text-brand-blue"
+          >Resultados</a
+        >
+        <a
+          href="#ferramentas"
+          class="mobile-link text-2xl font-inter text-gray-300 hover:text-brand-blue"
+          >Ferramentas</a
+        >
+        <button
+          onclick="openWhatsApp('Olá! Gostaria de agendar uma avaliação.')"
+          class="mt-8 bg-brand-blue text-black font-semibold px-8 py-4 rounded-full w-[80%] text-center text-lg"
+        >
+          Agendar Agora
+        </button>
+      </div>
+    </nav>
+
+    <main>
+      <!-- HERO SECTION -->
+      <section
+        class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden bg-black"
+      >
+        <div class="absolute inset-0 z-0">
+          <div
+            class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/80 to-black z-10"
+          ></div>
+          <img
+            src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1470&auto=format&fit=crop"
+            alt="Gym Background"
+            class="w-full h-full object-cover opacity-40 object-center"
+          />
+          <div
+            class="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-blue/20 rounded-full blur-[120px] mix-blend-screen z-10 animate-pulse-slow"
+          ></div>
+          <div
+            class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-brand-ocean/20 rounded-full blur-[120px] mix-blend-screen z-10"
+          ></div>
+        </div>
+
+        <div
+          class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center"
+        >
+          <div
+            class="fade-in-up inline-flex items-center gap-2 px-4 py-2 rounded-full border border-brand-blue/30 bg-brand-blue/10 backdrop-blur-md mb-6"
+            style="transition-delay: 100ms"
+          >
+            <i data-lucide="zap" class="text-brand-blue w-4 h-4"></i>
+            <span
+              class="text-brand-blue text-sm font-inter tracking-wide uppercase"
+              >Alta Performance em Piraju - SP</span
+            >
+          </div>
+
+          <h1
+            class="fade-in-up text-5xl md:text-7xl lg:text-8xl font-oswald text-white mb-6 uppercase tracking-tight leading-none"
+            style="transition-delay: 300ms"
+          >
+            Supere Seus <br />
+            <span
+              class="text-transparent bg-clip-text bg-gradient-to-r from-brand-blue to-brand-ocean"
+              >Limites Naturais</span
+            >
+          </h1>
+
+          <p
+            class="fade-in-up text-lg md:text-xl text-brand-gray max-w-2xl mx-auto mb-10 font-inter font-light"
+            style="transition-delay: 500ms"
+          >
+            Treinos personalizados, avaliação física completa e acompanhamento
+            profissional. Evolução física, disciplina e tecnologia aplicada ao
+            seu resultado.
+          </p>
+
+          <div
+            class="fade-in-up flex flex-col sm:flex-row gap-4 w-full sm:w-auto"
+            style="transition-delay: 700ms"
+          >
+            <button
+              onclick="
+                openWhatsApp(
+                  'Olá Pedro, quero agendar minha avaliação física e iniciar meus treinos!',
+                )
+              "
+              class="group relative flex items-center justify-center gap-2 bg-brand-blue text-black font-oswald text-xl px-8 py-4 rounded-lg overflow-hidden transition-all hover:scale-105 shadow-[0_0_20px_rgba(0,210,255,0.4)] hover:shadow-[0_0_40px_rgba(0,210,255,0.6)]"
+            >
+              <span class="relative z-10 flex items-center gap-2"
+                >Agendar Avaliação
+                <i
+                  data-lucide="arrow-right"
+                  class="w-5 h-5 group-hover:translate-x-1 transition-transform"
+                ></i
+              ></span>
+              <div
+                class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out"
+              ></div>
+            </button>
+
+            <button
+              onclick="
+                openWhatsApp(
+                  'Olá Pedro, gostaria de tirar algumas dúvidas sobre o seu trabalho.',
+                )
+              "
+              class="flex items-center justify-center gap-2 bg-white/5 backdrop-blur-md text-white border border-white/10 font-oswald text-xl px-8 py-4 rounded-lg hover:bg-white/10 transition-all hover:border-brand-blue/50"
+            >
+              <i data-lucide="message-circle" class="w-5 h-5"></i> Falar no
+              WhatsApp
+            </button>
+          </div>
+
+          <!-- Stats -->
+          <div
+            class="mt-20 grid grid-cols-1 md:grid-cols-3 gap-8 w-full max-w-4xl border-t border-white/10 pt-10"
+          >
+            <div class="fade-in-up text-center" style="transition-delay: 800ms">
+              <div
+                class="text-4xl md:text-5xl font-oswald text-brand-blue mb-1 drop-shadow-[0_0_10px_rgba(0,210,255,0.5)]"
+              >
+                <span class="counter" data-target="100">0</span>+
+              </div>
+              <div
+                class="text-sm font-inter text-brand-gray uppercase tracking-wider"
+              >
+                Alunos Atendidos
+              </div>
+            </div>
+            <div class="fade-in-up text-center" style="transition-delay: 900ms">
+              <div
+                class="text-4xl md:text-5xl font-oswald text-brand-blue mb-1 drop-shadow-[0_0_10px_rgba(0,210,255,0.5)]"
+              >
+                <span class="counter" data-target="3">0</span> Anos
+              </div>
+              <div
+                class="text-sm font-inter text-brand-gray uppercase tracking-wider"
+              >
+                De Experiência
+              </div>
+            </div>
+            <div
+              class="fade-in-up text-center"
+              style="transition-delay: 1000ms"
+            >
+              <div
+                class="text-4xl md:text-5xl font-oswald text-brand-blue mb-1 drop-shadow-[0_0_10px_rgba(0,210,255,0.5)]"
+              >
+                <span class="counter" data-target="100">0</span>%
+              </div>
+              <div
+                class="text-sm font-inter text-brand-gray uppercase tracking-wider"
+              >
+                Atendimento Personalizado
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT SECTION -->
+      <section id="sobre" class="py-24 bg-brand-dark relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div class="fade-in-right relative group">
+              <div
+                class="absolute inset-0 bg-gradient-to-tr from-brand-blue to-transparent opacity-20 blur-2xl rounded-3xl group-hover:opacity-40 transition-opacity duration-500"
+              ></div>
+              <!-- Foto com Efeito e Fallback -->
+              <img
+                src="foto.jpeg"
+                alt="Pedro Vaz - Personal Trainer"
+                onerror="
+                  this.src =
+                    'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=1470&auto=format&fit=crop'
+                "
+                class="relative z-10 rounded-3xl object-cover h-[600px] w-full border border-white/10 grayscale hover:grayscale-0 transition-all duration-700 shadow-2xl"
+              />
+              <div
+                class="absolute bottom-6 left-6 right-6 bg-black/80 backdrop-blur-xl border border-white/10 p-4 rounded-2xl z-20 pointer-events-none"
+              >
+                <p class="font-oswald text-2xl text-white">Pedro Vaz</p>
+                <p class="text-brand-blue font-inter text-sm">
+                  Personal Trainer
+                </p>
+              </div>
+            </div>
+
+            <div class="fade-in-left">
+              <h2
+                class="text-4xl md:text-5xl font-oswald text-white mb-6 uppercase"
+              >
+                Quem é o <span class="text-brand-blue">Treinador</span>
+              </h2>
+              <blockquote
+                class="text-xl md:text-2xl font-oswald text-white mb-6 border-l-4 border-brand-blue pl-4 italic"
+              >
+                "Treinar não é apenas estética. É disciplina, saúde e evolução
+                constante."
+              </blockquote>
+              <p class="text-brand-gray font-inter mb-6 leading-relaxed">
+                Com anos de experiência em saúde e performance, minha missão é
+                transformar vidas através do movimento. Não entrego apenas um
+                treino, entrego um
+                <strong class="text-white">sistema de alta performance</strong>
+                adaptado à sua realidade, seja para emagrecimento, hipertrofia
+                ou qualidade de vida.
+              </p>
+
+              <div class="grid grid-cols-2 gap-4 mt-8">
+                <div
+                  class="flex items-center gap-3 bg-white/5 border border-white/10 p-3 rounded-xl hover:bg-white/10 transition-colors"
+                >
+                  <i data-lucide="target" class="text-brand-blue"></i>
+                  <span class="text-sm font-inter text-white"
+                    >Foco em Resultados</span
+                  >
+                </div>
+                <div
+                  class="flex items-center gap-3 bg-white/5 border border-white/10 p-3 rounded-xl hover:bg-white/10 transition-colors"
+                >
+                  <i data-lucide="activity" class="text-brand-blue"></i>
+                  <span class="text-sm font-inter text-white"
+                    >Metodologia Científica</span
+                  >
+                </div>
+                <div
+                  class="flex items-center gap-3 bg-white/5 border border-white/10 p-3 rounded-xl hover:bg-white/10 transition-colors"
+                >
+                  <i data-lucide="users" class="text-brand-blue"></i>
+                  <span class="text-sm font-inter text-white"
+                    >Acompanhamento Próximo</span
+                  >
+                </div>
+                <div
+                  class="flex items-center gap-3 bg-white/5 border border-white/10 p-3 rounded-xl hover:bg-white/10 transition-colors"
+                >
+                  <i data-lucide="heart" class="text-brand-blue"></i>
+                  <span class="text-sm font-inter text-white"
+                    >Qualidade de Vida</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TARGET AUDIENCE SECTION -->
+      <section class="py-24 bg-black relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="fade-in-up text-center mb-16">
+            <h2
+              class="text-4xl md:text-5xl font-oswald text-white mb-4 uppercase"
+            >
+              Para quem é o <span class="text-brand-blue">Treino?</span>
+            </h2>
+            <p class="text-brand-gray font-inter max-w-2xl mx-auto">
+              Programas desenhados especificamente para o seu objetivo
+              principal.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div
+              class="fade-in-up group relative bg-brand-card border border-white/5 p-8 rounded-2xl overflow-hidden hover:-translate-y-2 transition-all duration-300"
+              style="transition-delay: 100ms"
+            >
+              <div
+                class="absolute inset-0 bg-gradient-to-br from-brand-blue/0 to-transparent group-hover:from-brand-blue/10 transition-all duration-500"
+              ></div>
+              <div
+                class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-brand-blue to-transparent opacity-0 group-hover:opacity-100 transition-opacity"
+              ></div>
+              <div
+                class="text-brand-blue mb-6 transform group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300"
+              >
+                <i data-lucide="flame" class="w-8 h-8"></i>
+              </div>
+              <h3 class="text-2xl font-oswald text-white mb-3 uppercase">
+                Emagrecimento
+              </h3>
+              <p class="text-brand-gray font-inter text-sm">
+                Redução de % de gordura com preservação muscular.
+              </p>
+            </div>
+
+            <div
+              class="fade-in-up group relative bg-brand-card border border-white/5 p-8 rounded-2xl overflow-hidden hover:-translate-y-2 transition-all duration-300"
+              style="transition-delay: 200ms"
+            >
+              <div
+                class="absolute inset-0 bg-gradient-to-br from-brand-blue/0 to-transparent group-hover:from-brand-blue/10 transition-all duration-500"
+              ></div>
+              <div
+                class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-brand-blue to-transparent opacity-0 group-hover:opacity-100 transition-opacity"
+              ></div>
+              <div
+                class="text-brand-blue mb-6 transform group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300"
+              >
+                <i data-lucide="dumbbell" class="w-8 h-8"></i>
+              </div>
+              <h3 class="text-2xl font-oswald text-white mb-3 uppercase">
+                Hipertrofia
+              </h3>
+              <p class="text-brand-gray font-inter text-sm">
+                Construção de massa magra de forma eficiente.
+              </p>
+            </div>
+
+            <div
+              class="fade-in-up group relative bg-brand-card border border-white/5 p-8 rounded-2xl overflow-hidden hover:-translate-y-2 transition-all duration-300"
+              style="transition-delay: 300ms"
+            >
+              <div
+                class="absolute inset-0 bg-gradient-to-br from-brand-blue/0 to-transparent group-hover:from-brand-blue/10 transition-all duration-500"
+              ></div>
+              <div
+                class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-brand-blue to-transparent opacity-0 group-hover:opacity-100 transition-opacity"
+              ></div>
+              <div
+                class="text-brand-blue mb-6 transform group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300"
+              >
+                <i data-lucide="heart" class="w-8 h-8"></i>
+              </div>
+              <h3 class="text-2xl font-oswald text-white mb-3 uppercase">
+                Qualidade de Vida
+              </h3>
+              <p class="text-brand-gray font-inter text-sm">
+                Rotina mais saudável, sem dores e com mais energia.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRICING SECTION -->
+      <section id="planos" class="py-24 bg-brand-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="fade-in-up text-center mb-16">
+            <h2
+              class="text-4xl md:text-5xl font-oswald text-white mb-4 uppercase"
+            >
+              Planos de <span class="text-brand-blue">Personal Trainer</span>
+            </h2>
+            <p class="text-brand-gray font-inter max-w-2xl mx-auto">
+              Escolha a frequência ideal para os seus objetivos e rotina.
+            </p>
+          </div>
+
+          <div
+            id="plans-container"
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+          >
+            <!-- Plano 2x -->
+            <div
+              class="fade-in-up relative flex flex-col h-full bg-brand-card border border-white/10 rounded-2xl p-8 hover:-translate-y-3 transition-all duration-300"
+              style="transition-delay: 0ms"
+            >
+              <h3
+                class="text-3xl font-oswald text-white mb-2 uppercase text-center"
+              >
+                2x <span class="text-xl text-brand-gray">/ semana</span>
+              </h3>
+              <div class="text-center mb-8">
+                <span class="text-4xl font-oswald text-brand-blue">R$300</span>
+                <span class="text-brand-gray text-sm font-inter">/mês</span>
+              </div>
+              <div class="flex-grow">
+                <ul class="space-y-4 mb-8">
+                  <li
+                    class="flex items-start gap-3 text-sm font-inter text-gray-300"
+                  >
+                    <i
+                      data-lucide="check-circle-2"
+                      class="text-brand-blue w-5 h-5 shrink-0 mt-0.5"
+                    ></i>
+                    Treino presencial personalizado
+                  </li>
+                  <li
+                    class="flex items-start gap-3 text-sm font-inter text-gray-300"
+                  >
+                    <i
+                      data-lucide="check-circle-2"
+                      class="text-brand-blue w-5 h-5 shrink-0 mt-0.5"
+                    ></i>
+                    Avaliação física mensal
+                  </li>
+                  <li
+                    class="flex items-start gap-3 text-sm font-inter text-gray-300"
+                  >
+                    <i
+                      data-lucide="check-circle-2"
+                      class="text-brand-blue w-5 h-5 shrink-0 mt-0.5"
+                    ></i>
+                    Suporte WhatsApp
+                  </li>
+                </ul>
+              </div>
+              <button
+                onclick="
+                  openWhatsApp(
+                    'Olá, quero saber mais sobre o plano de treino 2x por semana no valor de R$300.',
+                  )
+                "
+                class="w-full py-4 rounded-xl font-oswald uppercase text-center transition-all bg-white/5 text-white hover:bg-brand-blue hover:text-black border border-white/10 hover:border-transparent"
+              >
+                Quero Começar
+              </button>
+            </div>
+
+            <!-- Plano 3x -->
+            <div
+              class="fade-in-up relative flex flex-col h-full bg-brand-card border border-brand-blue shadow-[0_0_30px_rgba(0,210,255,0.15)] rounded-2xl p-8 hover:-translate-y-3 transition-all duration-300"
+              style="transition-delay: 100ms"
+            >
+              <div
+                class="absolute -top-4 left-1/2 -translate-x-1/2 bg-brand-blue text-black font-oswald text-sm px-4 py-1 rounded-full uppercase tracking-wider"
+              >
+                Mais Escolhido
+              </div>
+              <h3
+                class="text-3xl font-oswald text-white mb-2 uppercase text-center"
+              >
+                3x <span class="text-xl text-brand-gray">/ semana</span>
+              </h3>
+              <div class="text-center mb-8">
+                <span class="text-4xl font-oswald text-brand-blue">R$420</span>
+                <span class="text-brand-gray text-sm font-inter">/mês</span>
+              </div>
+              <div class="flex-grow">
+                <ul class="space-y-4 mb-8">
+                  <li
+                    class="flex items-start gap-3 text-sm font-inter text-gray-300"
+                  >
+                    <i
+                      data-lucide="check-circle-2"
+                      class="text-brand-blue w-5 h-5 shrink-0 mt-0.5"
+                    ></i>
+                    Treino presencial personalizado
+                  </li>
+                  <li
+                    class="flex items-start gap-3 text-sm font-inter text-gray-300"
+                  >
+                    <i
+                      data-lucide="check-circle-2"
+                      class="text-brand-blue w-5 h-5 shrink-0 mt-0.5"
+                    ></i>
+                    Avaliação física mensal
+                  </li>
+                  <li
+                    class="flex items-start gap-3 text-sm font-inter text-gray-300"
+                  >
+                    <i
+                      data-lucide="check-circle-2"
+                      class="text-brand-blue w-5 h-5 shrink-0 mt-0.5"
+                    ></i>
+                    Suporte WhatsApp
+                  </li>
+                </ul>
+              </div>
+              <button
+                onclick="
+                  openWhatsApp(
+                    'Olá, quero saber mais sobre o plano de treino 3x por semana no valor de R$420.',
+                  )
+                "
+                class="w-full py-4 rounded-xl font-oswald uppercase text-center transition-all bg-brand-blue text-black hover:bg-white shadow-[0_0_15px_rgba(0,210,255,0.4)]"
+              >
+                Quero Começar
+              </button>
+            </div>
+
+            <!-- Plano 4x -->
+            <div
+              class="fade-in-up relative flex flex-col h-full bg-brand-card border border-white/10 rounded-2xl p-8 hover:-translate-y-3 transition-all duration-300"
+              style="transition-delay: 200ms"
+            >
+              <h3
+                class="text-3xl font-oswald text-white mb-2 uppercase text-center"
+              >
+                4x <span class="text-xl text-brand-gray">/ semana</span>
+              </h3>
+              <div class="text-center mb-8">
+                <span class="text-4xl font-oswald text-brand-blue">R$560</span>
+                <span class="text-brand-gray text-sm font-inter">/mês</span>
+              </div>
+              <div class="flex-grow">
+                <ul class="space-y-4 mb-8">
+                  <li
+                    class="flex items-start gap-3 text-sm font-inter text-gray-300"
+                  >
+                    <i
+                      data-lucide="check-circle-2"
+                      class="text-brand-blue w-5 h-5 shrink-0 mt-0.5"
+                    ></i>
+                    Treino presencial personalizado
+                  </li>
+                  <li
+                    class="flex items-start gap-3 text-sm font-inter text-gray-300"
+                  >
+                    <i
+                      data-lucide="check-circle-2"
+                      class="text-brand-blue w-5 h-5 shrink-0 mt-0.5"
+                    ></i>
+                    Avaliação física mensal
+                  </li>
+                  <li
+                    class="flex items-start gap-3 text-sm font-inter text-gray-300"
+                  >
+                    <i
+                      data-lucide="check-circle-2"
+                      class="text-brand-blue w-5 h-5 shrink-0 mt-0.5"
+                    ></i>
+                    Suporte WhatsApp
+                  </li>
+                </ul>
+              </div>
+              <button
+                onclick="
+                  openWhatsApp(
+                    'Olá, quero saber mais sobre o plano de treino 4x por semana no valor de R$560.',
+                  )
+                "
+                class="w-full py-4 rounded-xl font-oswald uppercase text-center transition-all bg-white/5 text-white hover:bg-brand-blue hover:text-black border border-white/10 hover:border-transparent"
+              >
+                Quero Começar
+              </button>
+            </div>
+
+            <!-- Plano 5x -->
+            <div
+              class="fade-in-up relative flex flex-col h-full bg-brand-card border border-white/10 rounded-2xl p-8 hover:-translate-y-3 transition-all duration-300"
+              style="transition-delay: 300ms"
+            >
+              <h3
+                class="text-3xl font-oswald text-white mb-2 uppercase text-center"
+              >
+                5x <span class="text-xl text-brand-gray">/ semana</span>
+              </h3>
+              <div class="text-center mb-8">
+                <span class="text-4xl font-oswald text-brand-blue">R$700</span>
+                <span class="text-brand-gray text-sm font-inter">/mês</span>
+              </div>
+              <div class="flex-grow">
+                <ul class="space-y-4 mb-8">
+                  <li
+                    class="flex items-start gap-3 text-sm font-inter text-gray-300"
+                  >
+                    <i
+                      data-lucide="check-circle-2"
+                      class="text-brand-blue w-5 h-5 shrink-0 mt-0.5"
+                    ></i>
+                    Treino presencial personalizado
+                  </li>
+                  <li
+                    class="flex items-start gap-3 text-sm font-inter text-gray-300"
+                  >
+                    <i
+                      data-lucide="check-circle-2"
+                      class="text-brand-blue w-5 h-5 shrink-0 mt-0.5"
+                    ></i>
+                    Avaliação física mensal
+                  </li>
+                  <li
+                    class="flex items-start gap-3 text-sm font-inter text-gray-300"
+                  >
+                    <i
+                      data-lucide="check-circle-2"
+                      class="text-brand-blue w-5 h-5 shrink-0 mt-0.5"
+                    ></i>
+                    Suporte WhatsApp
+                  </li>
+                </ul>
+              </div>
+              <button
+                onclick="
+                  openWhatsApp(
+                    'Olá, quero saber mais sobre o plano de treino 5x por semana no valor de R$700.',
+                  )
+                "
+                class="w-full py-4 rounded-xl font-oswald uppercase text-center transition-all bg-white/5 text-white hover:bg-brand-blue hover:text-black border border-white/10 hover:border-transparent"
+              >
+                Quero Começar
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ASSESSMENT SECTION -->
+      <section id="avaliacao" class="py-24 bg-black relative overflow-hidden">
+        <div
+          class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-brand-blue/5 to-transparent z-0"
+        ></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="fade-in-right">
+              <h2
+                class="text-4xl md:text-5xl font-oswald text-white mb-6 uppercase"
+              >
+                Avaliação <span class="text-brand-blue">Física</span>
+              </h2>
+              <p class="text-brand-gray font-inter mb-8 text-lg">
+                O primeiro passo para qualquer resultado real. Através da
+                avaliação antropométrica, identificamos seu biotipo, assimetrias
+                e composição corporal exata para traçar a melhor rota até o seu
+                objetivo.
+              </p>
+
+              <div class="space-y-6 mb-10">
+                <div
+                  class="flex justify-between items-center border-b border-white/10 pb-4 group"
+                >
+                  <div>
+                    <h4
+                      class="text-lg font-oswald text-white uppercase group-hover:text-brand-blue transition-colors"
+                    >
+                      Avaliação Simples
+                    </h4>
+                    <p class="text-sm text-brand-gray font-inter">
+                      Medidas corporais básicas e % de gordura.
+                    </p>
+                  </div>
+                  <div class="text-2xl font-oswald text-brand-blue">R$50</div>
+                </div>
+                <div
+                  class="flex justify-between items-center border-b border-white/10 pb-4 group"
+                >
+                  <div>
+                    <h4
+                      class="text-lg font-oswald text-white uppercase group-hover:text-brand-blue transition-colors"
+                    >
+                      Avaliação + Treino
+                    </h4>
+                    <p class="text-sm text-brand-gray font-inter">
+                      Avaliação completa + montagem de treino.
+                    </p>
+                  </div>
+                  <div class="text-2xl font-oswald text-brand-blue">R$70</div>
+                </div>
+                <div
+                  class="flex justify-between items-center border-b border-white/10 pb-4 group"
+                >
+                  <div>
+                    <h4
+                      class="text-lg font-oswald text-white uppercase group-hover:text-brand-blue transition-colors"
+                    >
+                      Avaliação + Plano Alimentar
+                    </h4>
+                    <p class="text-sm text-brand-gray font-inter">
+                      Avaliação completa + diretrizes nutricionais.
+                    </p>
+                  </div>
+                  <div class="text-2xl font-oswald text-brand-blue">R$100</div>
+                </div>
+              </div>
+
+              <button
+                onclick="
+                  openWhatsApp(
+                    'Olá Pedro, gostaria de agendar uma Avaliação Física.',
+                  )
+                "
+                class="inline-block bg-brand-blue text-black font-oswald text-xl px-10 py-4 rounded-lg hover:bg-white transition-all shadow-[0_0_20px_rgba(0,210,255,0.3)]"
+              >
+                Agendar Avaliação
+              </button>
+            </div>
+
+            <div class="fade-in-left relative">
+              <div
+                class="absolute inset-0 bg-gradient-to-tr from-brand-blue/20 to-transparent blur-3xl rounded-full"
+              ></div>
+              <img
+                src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=1470&auto=format&fit=crop"
+                alt="Avaliação Física"
+                class="relative z-10 rounded-2xl border border-white/10 shadow-2xl grayscale"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESULTS SLIDER -->
+      <section id="resultados" class="py-24 bg-brand-dark overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="fade-in-up text-center mb-16">
+            <h2
+              class="text-4xl md:text-5xl font-oswald text-white mb-4 uppercase"
+            >
+              Resultados <span class="text-brand-blue">Reais</span>
+            </h2>
+            <p class="text-brand-gray font-inter max-w-2xl mx-auto">
+              A prova de que disciplina aliada a uma boa metodologia funciona.
+            </p>
+          </div>
+
+          <div class="relative max-w-4xl mx-auto fade-in-up">
+            <div
+              class="overflow-hidden rounded-3xl relative bg-black border border-white/10 h-[500px] md:h-[650px] lg:h-[750px]"
+            >
+              <div
+                id="slider-track"
+                class="flex transition-transform duration-700 ease-in-out h-full w-full"
+              >
+                <!-- Slide 1 -->
+                <div
+                  class="slider-item min-w-full h-full relative flex flex-col justify-end group"
+                >
+                  <div
+                    class="absolute inset-0 bg-gradient-to-tr from-brand-blue to-transparent opacity-10 blur-2xl group-hover:opacity-30 transition-opacity duration-500 z-0"
+                  ></div>
+                  <!-- Imagem com hover para colorir e fallback onerror igual à do perfil -->
+                  <img
+                    src="evolucao1.jpeg"
+                    onerror="
+                      this.src =
+                        'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?q=80&w=1470&auto=format&fit=crop'
+                    "
+                    class="absolute inset-0 w-full h-full object-contain opacity-60 grayscale group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700 z-0"
+                    alt="Evolução Guilherme"
+                  />
+                  <div
+                    class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent z-10 pointer-events-none"
+                  ></div>
+                  <div
+                    class="relative z-20 w-full p-6 md:p-10 pointer-events-none"
+                  >
+                    <h3
+                      class="text-2xl md:text-4xl font-oswald text-white uppercase mb-2 drop-shadow-md"
+                    >
+                      Guilherme S.
+                    </h3>
+                    <div class="flex flex-wrap items-center gap-3">
+                      <span
+                        class="bg-brand-blue text-black font-oswald px-3 py-1 rounded-md text-sm md:text-base uppercase"
+                        >Definição Extra</span
+                      >
+                      <span
+                        class="text-white font-inter text-sm md:text-base flex items-center gap-1 drop-shadow-md"
+                        ><i data-lucide="clock" class="w-4 h-4"></i> 1 Mês</span
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div
+                  class="slider-item min-w-full h-full relative flex flex-col justify-end group"
+                >
+                  <div
+                    class="absolute inset-0 bg-gradient-to-tr from-brand-blue to-transparent opacity-10 blur-2xl group-hover:opacity-30 transition-opacity duration-500 z-0"
+                  ></div>
+                  <img
+                    src="evolucao2.jpeg"
+                    onerror="
+                      this.src =
+                        'https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=1470&auto=format&fit=crop'
+                    "
+                    class="absolute inset-0 w-full h-full object-contain opacity-60 grayscale group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700 z-0"
+                    alt="Evolução Brayan"
+                  />
+                  <div
+                    class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent z-10 pointer-events-none"
+                  ></div>
+                  <div
+                    class="relative z-20 w-full p-6 md:p-10 pointer-events-none"
+                  >
+                    <h3
+                      class="text-2xl md:text-4xl font-oswald text-white uppercase mb-2 drop-shadow-md"
+                    >
+                      Brayan S.
+                    </h3>
+                    <div class="flex flex-wrap items-center gap-3">
+                      <span
+                        class="bg-brand-blue text-black font-oswald px-3 py-1 rounded-md text-sm md:text-base uppercase"
+                        >Hipertrofia</span
+                      >
+                      <span
+                        class="text-white font-inter text-sm md:text-base flex items-center gap-1 drop-shadow-md"
+                        ><i data-lucide="target" class="w-4 h-4"></i> Qualidade
+                        Muscular</span
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div
+                  class="slider-item min-w-full h-full relative flex flex-col justify-end group"
+                >
+                  <div
+                    class="absolute inset-0 bg-gradient-to-tr from-brand-blue to-transparent opacity-10 blur-2xl group-hover:opacity-30 transition-opacity duration-500 z-0"
+                  ></div>
+                  <img
+                    src="evolucao3.jpeg"
+                    onerror="
+                      this.src =
+                        'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=1470&auto=format&fit=crop'
+                    "
+                    class="absolute inset-0 w-full h-full object-contain opacity-60 grayscale group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700 z-0"
+                    alt="Evolução Felipe"
+                  />
+                  <div
+                    class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent z-10 pointer-events-none"
+                  ></div>
+                  <div
+                    class="relative z-20 w-full p-6 md:p-10 pointer-events-none"
+                  >
+                    <h3
+                      class="text-2xl md:text-4xl font-oswald text-white uppercase mb-2 drop-shadow-md"
+                    >
+                      J. Felipe
+                    </h3>
+                    <div class="flex flex-wrap items-center gap-3">
+                      <span
+                        class="bg-brand-blue text-black font-oswald px-3 py-1 rounded-md text-sm md:text-base uppercase"
+                        >-15kg | -10cm Cintura</span
+                      >
+                      <span
+                        class="text-white font-inter text-sm md:text-base flex items-center gap-1 drop-shadow-md"
+                        ><i data-lucide="clock" class="w-4 h-4"></i> 2
+                        Meses</span
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Slide 4 -->
+                <div
+                  class="slider-item min-w-full h-full relative flex flex-col justify-end group"
+                >
+                  <div
+                    class="absolute inset-0 bg-gradient-to-tr from-brand-blue to-transparent opacity-10 blur-2xl group-hover:opacity-30 transition-opacity duration-500 z-0"
+                  ></div>
+                  <img
+                    src="evolucao4.jpeg"
+                    onerror="
+                      this.src =
+                        'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1470&auto=format&fit=crop'
+                    "
+                    class="absolute inset-0 w-full h-full object-contain opacity-60 grayscale group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700 z-0"
+                    alt="Evolução Danilo"
+                  />
+                  <div
+                    class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent z-10 pointer-events-none"
+                  ></div>
+                  <div
+                    class="relative z-20 w-full p-6 md:p-10 pointer-events-none"
+                  >
+                    <h3
+                      class="text-2xl md:text-4xl font-oswald text-white uppercase mb-2 drop-shadow-md"
+                    >
+                      Danilo R.
+                    </h3>
+                    <div class="flex flex-wrap items-center gap-3">
+                      <span
+                        class="bg-brand-blue text-black font-oswald px-3 py-1 rounded-md text-sm md:text-base uppercase"
+                        >-5kg | -13cm Abdômen</span
+                      >
+                      <span
+                        class="text-white font-inter text-sm md:text-base flex items-center gap-1 drop-shadow-md"
+                        ><i data-lucide="clock" class="w-4 h-4"></i> 1 Mês</span
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Slide 5 -->
+                <div
+                  class="slider-item min-w-full h-full relative flex flex-col justify-end group"
+                >
+                  <div
+                    class="absolute inset-0 bg-gradient-to-tr from-brand-blue to-transparent opacity-10 blur-2xl group-hover:opacity-30 transition-opacity duration-500 z-0"
+                  ></div>
+                  <img
+                    src="evolucao5.jpeg"
+                    onerror="
+                      this.src =
+                        'https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=1470&auto=format&fit=crop'
+                    "
+                    class="absolute inset-0 w-full h-full object-contain opacity-60 grayscale group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700 z-0"
+                    alt="Evolução Vinícius"
+                  />
+                  <div
+                    class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent z-10 pointer-events-none"
+                  ></div>
+                  <div
+                    class="relative z-20 w-full p-6 md:p-10 pointer-events-none"
+                  >
+                    <h3
+                      class="text-2xl md:text-4xl font-oswald text-white uppercase mb-2 drop-shadow-md"
+                    >
+                      Vinícius S.
+                    </h3>
+                    <div class="flex flex-wrap items-center gap-3">
+                      <span
+                        class="bg-brand-blue text-black font-oswald px-3 py-1 rounded-md text-sm md:text-base uppercase"
+                        >+12kg Massa Magra</span
+                      >
+                      <span
+                        class="text-white font-inter text-sm md:text-base flex items-center gap-1 drop-shadow-md"
+                        ><i data-lucide="clock" class="w-4 h-4"></i> 5
+                        Meses</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Controles -->
+            <button
+              onclick="moveSlider(-1)"
+              class="absolute top-1/2 -left-4 md:-left-12 -translate-y-1/2 bg-black/50 hover:bg-brand-blue text-white hover:text-black border border-white/20 w-12 h-12 rounded-full flex items-center justify-center backdrop-blur-md transition-colors z-30"
+            >
+              <i data-lucide="chevron-left"></i>
+            </button>
+            <button
+              onclick="moveSlider(1)"
+              class="absolute top-1/2 -right-4 md:-right-12 -translate-y-1/2 bg-black/50 hover:bg-brand-blue text-white hover:text-black border border-white/20 w-12 h-12 rounded-full flex items-center justify-center backdrop-blur-md transition-colors z-30"
+            >
+              <i data-lucide="chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TOOLS: IMC AND ADVANCED QUIZ -->
+      <section id="ferramentas" class="py-24 bg-black border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid lg:grid-cols-2 gap-12">
+            <!-- Calculadora IMC -->
+            <div
+              class="fade-in-up bg-brand-card border border-white/10 rounded-3xl p-8 relative overflow-hidden"
+            >
+              <div
+                class="absolute top-0 right-0 w-32 h-32 bg-brand-blue/10 blur-3xl rounded-full"
+              ></div>
+              <h3
+                class="text-3xl font-oswald text-white mb-2 uppercase flex items-center gap-3"
+              >
+                <i data-lucide="activity" class="text-brand-blue"></i>
+                Calculadora IMC
+              </h3>
+              <p class="text-brand-gray font-inter text-sm mb-8">
+                Descubra seu Índice de Massa Corporal.
+              </p>
+
+              <form id="imc-form" class="space-y-4 relative z-10">
+                <div class="flex gap-4">
+                  <div class="flex-1">
+                    <label class="block text-xs font-inter text-gray-400 mb-1"
+                      >Peso (kg)</label
+                    >
+                    <input
+                      type="number"
+                      step="0.1"
+                      id="imc-peso"
+                      required
+                      class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white font-inter focus:outline-none focus:border-brand-blue transition-colors"
+                      placeholder="Ex: 75.5"
+                    />
+                  </div>
+                  <div class="flex-1">
+                    <label class="block text-xs font-inter text-gray-400 mb-1"
+                      >Altura (cm)</label
+                    >
+                    <input
+                      type="number"
+                      id="imc-altura"
+                      required
+                      class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white font-inter focus:outline-none focus:border-brand-blue transition-colors"
+                      placeholder="Ex: 175"
+                    />
+                  </div>
+                </div>
+                <button
+                  type="submit"
+                  class="w-full bg-brand-blue/10 text-brand-blue border border-brand-blue/50 font-oswald uppercase py-3 rounded-lg hover:bg-brand-blue hover:text-black transition-all"
+                >
+                  Calcular
+                </button>
+              </form>
+
+              <div
+                id="imc-result"
+                class="mt-6 p-4 bg-black/50 rounded-lg border border-white/5 hidden transition-all animate-fade-in"
+              >
+                <div class="text-center mb-2">
+                  <span class="text-sm font-inter text-gray-400"
+                    >Seu IMC é</span
+                  >
+                  <div id="imc-number" class="text-4xl font-oswald text-white">
+                    0
+                  </div>
+                </div>
+                <p id="imc-message" class="text-center font-inter text-sm"></p>
+                <button
+                  id="imc-whatsapp"
+                  class="block w-full text-center mt-4 text-brand-blue text-sm font-inter hover:underline"
+                >
+                  Começar meu treino →
+                </button>
+              </div>
+            </div>
+
+            <!-- QUIZ AVANÇADO (4 PASSOS) -->
+            <div
+              class="fade-in-up bg-brand-card border border-white/10 rounded-3xl p-8 relative flex flex-col justify-center min-h-[400px]"
+              style="transition-delay: 200ms"
+            >
+              <h3
+                class="text-3xl font-oswald text-white mb-2 uppercase flex items-center gap-3"
+              >
+                <i data-lucide="target" class="text-brand-blue"></i> Diagnóstico
+                de Treino
+              </h3>
+              <p class="text-brand-gray font-inter text-sm mb-8">
+                Responda rápido para traçarmos o seu perfil ideal.
+              </p>
+
+              <!-- Passo 1 -->
+              <div id="quiz-step-1" class="space-y-3 animate-fade-in">
+                <p class="text-white font-inter mb-4">
+                  <span class="text-brand-blue font-bold">1/4.</span> Qual é o
+                  seu objetivo principal hoje?
+                </p>
+                <button
+                  onclick="handleQuiz(1, 'Emagrecer e Definir')"
+                  class="w-full text-left px-6 py-4 bg-white/5 border border-white/10 rounded-xl text-white font-inter hover:bg-white/10 hover:border-brand-blue/50 transition-all flex justify-between items-center group"
+                >
+                  Emagrecer e definir
+                  <i
+                    data-lucide="chevron-right"
+                    class="text-gray-500 group-hover:text-brand-blue w-5 h-5 transition-colors"
+                  ></i>
+                </button>
+                <button
+                  onclick="handleQuiz(1, 'Ganhar Massa Muscular')"
+                  class="w-full text-left px-6 py-4 bg-white/5 border border-white/10 rounded-xl text-white font-inter hover:bg-white/10 hover:border-brand-blue/50 transition-all flex justify-between items-center group"
+                >
+                  Ganhar massa muscular
+                  <i
+                    data-lucide="chevron-right"
+                    class="text-gray-500 group-hover:text-brand-blue w-5 h-5 transition-colors"
+                  ></i>
+                </button>
+                <button
+                  onclick="handleQuiz(1, 'Melhorar Saúde e Condicionamento')"
+                  class="w-full text-left px-6 py-4 bg-white/5 border border-white/10 rounded-xl text-white font-inter hover:bg-white/10 hover:border-brand-blue/50 transition-all flex justify-between items-center group"
+                >
+                  Melhorar saúde e condicionamento
+                  <i
+                    data-lucide="chevron-right"
+                    class="text-gray-500 group-hover:text-brand-blue w-5 h-5 transition-colors"
+                  ></i>
+                </button>
+              </div>
+
+              <!-- Passo 2 -->
+              <div id="quiz-step-2" class="space-y-3 hidden animate-fade-in">
+                <p class="text-white font-inter mb-4">
+                  <span class="text-brand-blue font-bold">2/4.</span> Qual é a
+                  sua experiência atual com musculação?
+                </p>
+                <button
+                  onclick="handleQuiz(2, 'Iniciante (Nunca treinou)')"
+                  class="w-full text-left px-6 py-4 bg-white/5 border border-white/10 rounded-xl text-white font-inter hover:bg-white/10 hover:border-brand-blue/50 transition-all flex justify-between items-center group"
+                >
+                  Iniciante (Nunca treinou/treinou pouco)
+                  <i
+                    data-lucide="chevron-right"
+                    class="text-gray-500 group-hover:text-brand-blue w-5 h-5 transition-colors"
+                  ></i>
+                </button>
+                <button
+                  onclick="handleQuiz(2, 'Intermediário (Treina às vezes)')"
+                  class="w-full text-left px-6 py-4 bg-white/5 border border-white/10 rounded-xl text-white font-inter hover:bg-white/10 hover:border-brand-blue/50 transition-all flex justify-between items-center group"
+                >
+                  Intermediário (Sabe treinar, mas para as vezes)
+                  <i
+                    data-lucide="chevron-right"
+                    class="text-gray-500 group-hover:text-brand-blue w-5 h-5 transition-colors"
+                  ></i>
+                </button>
+                <button
+                  onclick="handleQuiz(2, 'Avançado (Treina regularmente)')"
+                  class="w-full text-left px-6 py-4 bg-white/5 border border-white/10 rounded-xl text-white font-inter hover:bg-white/10 hover:border-brand-blue/50 transition-all flex justify-between items-center group"
+                >
+                  Avançado (Treina regularmente e quer evoluir mais)
+                  <i
+                    data-lucide="chevron-right"
+                    class="text-gray-500 group-hover:text-brand-blue w-5 h-5 transition-colors"
+                  ></i>
+                </button>
+              </div>
+
+              <!-- Passo 3 -->
+              <div id="quiz-step-3" class="space-y-3 hidden animate-fade-in">
+                <p class="text-white font-inter mb-4">
+                  <span class="text-brand-blue font-bold">3/4.</span> Quantos
+                  dias na semana você pode treinar?
+                </p>
+                <button
+                  onclick="handleQuiz(3, '1 a 2 dias')"
+                  class="w-full text-left px-6 py-4 bg-white/5 border border-white/10 rounded-xl text-white font-inter hover:bg-white/10 hover:border-brand-blue/50 transition-all flex justify-between items-center group"
+                >
+                  1 a 2 dias (Falta de tempo)
+                  <i
+                    data-lucide="chevron-right"
+                    class="text-gray-500 group-hover:text-brand-blue w-5 h-5 transition-colors"
+                  ></i>
+                </button>
+                <button
+                  onclick="handleQuiz(3, '3 a 4 dias')"
+                  class="w-full text-left px-6 py-4 bg-white/5 border border-white/10 rounded-xl text-white font-inter hover:bg-white/10 hover:border-brand-blue/50 transition-all flex justify-between items-center group"
+                >
+                  3 a 4 dias (O ideal para muitos)
+                  <i
+                    data-lucide="chevron-right"
+                    class="text-gray-500 group-hover:text-brand-blue w-5 h-5 transition-colors"
+                  ></i>
+                </button>
+                <button
+                  onclick="handleQuiz(3, '5 dias ou mais')"
+                  class="w-full text-left px-6 py-4 bg-white/5 border border-white/10 rounded-xl text-white font-inter hover:bg-white/10 hover:border-brand-blue/50 transition-all flex justify-between items-center group"
+                >
+                  5 dias ou mais (Foco total)
+                  <i
+                    data-lucide="chevron-right"
+                    class="text-gray-500 group-hover:text-brand-blue w-5 h-5 transition-colors"
+                  ></i>
+                </button>
+              </div>
+
+              <!-- Passo 4 -->
+              <div id="quiz-step-4" class="space-y-3 hidden animate-fade-in">
+                <p class="text-white font-inter mb-4">
+                  <span class="text-brand-blue font-bold">4/4.</span> Qual é o
+                  seu maior desafio/obstáculo hoje?
+                </p>
+                <button
+                  onclick="handleQuiz(4, 'Falta de disciplina e motivação')"
+                  class="w-full text-left px-6 py-4 bg-white/5 border border-white/10 rounded-xl text-white font-inter hover:bg-white/10 hover:border-brand-blue/50 transition-all flex justify-between items-center group"
+                >
+                  Falta de disciplina e motivação
+                  <i
+                    data-lucide="chevron-right"
+                    class="text-gray-500 group-hover:text-brand-blue w-5 h-5 transition-colors"
+                  ></i>
+                </button>
+                <button
+                  onclick="handleQuiz(4, 'Não saber como treinar direito')"
+                  class="w-full text-left px-6 py-4 bg-white/5 border border-white/10 rounded-xl text-white font-inter hover:bg-white/10 hover:border-brand-blue/50 transition-all flex justify-between items-center group"
+                >
+                  Não saber como treinar direito
+                  <i
+                    data-lucide="chevron-right"
+                    class="text-gray-500 group-hover:text-brand-blue w-5 h-5 transition-colors"
+                  ></i>
+                </button>
+                <button
+                  onclick="handleQuiz(4, 'Estagnei e não vejo resultados')"
+                  class="w-full text-left px-6 py-4 bg-white/5 border border-white/10 rounded-xl text-white font-inter hover:bg-white/10 hover:border-brand-blue/50 transition-all flex justify-between items-center group"
+                >
+                  Estagnei e não vejo resultados
+                  <i
+                    data-lucide="chevron-right"
+                    class="text-gray-500 group-hover:text-brand-blue w-5 h-5 transition-colors"
+                  ></i>
+                </button>
+                <button
+                  onclick="handleQuiz(4, 'Dores ou limitações no corpo')"
+                  class="w-full text-left px-6 py-4 bg-white/5 border border-white/10 rounded-xl text-white font-inter hover:bg-white/10 hover:border-brand-blue/50 transition-all flex justify-between items-center group"
+                >
+                  Dores ou limitações no corpo
+                  <i
+                    data-lucide="chevron-right"
+                    class="text-gray-500 group-hover:text-brand-blue w-5 h-5 transition-colors"
+                  ></i>
+                </button>
+              </div>
+
+              <!-- Resultado -->
+              <div
+                id="quiz-result"
+                class="text-center hidden animate-fade-in space-y-6"
+              >
+                <div
+                  class="w-16 h-16 bg-brand-blue/20 rounded-full flex items-center justify-center mx-auto mb-4"
+                >
+                  <i
+                    data-lucide="check-circle-2"
+                    class="text-brand-blue w-8 h-8"
+                  ></i>
+                </div>
+                <h4 class="text-2xl font-oswald text-white uppercase">
+                  Perfil Mapeado
+                </h4>
+                <p
+                  id="quiz-recommendation"
+                  class="text-brand-gray font-inter text-sm"
+                >
+                  <!-- Preenchido pelo JS -->
+                </p>
+                <button
+                  id="quiz-wa-btn"
+                  class="inline-block w-full bg-brand-blue text-black font-oswald uppercase py-4 rounded-xl hover:bg-white transition-all shadow-[0_0_15px_rgba(0,210,255,0.2)]"
+                >
+                  Falar com o Treinador
+                </button>
+                <button
+                  onclick="resetQuiz()"
+                  class="text-xs text-gray-500 hover:text-white uppercase font-inter tracking-wider"
+                >
+                  Refazer Diagnóstico
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCHEDULE & LOCATION SECTION -->
+      <section class="py-24 bg-brand-dark border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid lg:grid-cols-2 gap-16">
+            <!-- Formulario de Agendamento -->
+            <div class="fade-in-right">
+              <h2
+                class="text-4xl md:text-5xl font-oswald text-white mb-2 uppercase"
+              >
+                Agende sua <span class="text-brand-blue">Evolução</span>
+              </h2>
+              <p class="text-brand-gray font-inter mb-8">
+                Preencha os dados abaixo para iniciar seu atendimento via
+                WhatsApp.
+              </p>
+
+              <form id="schedule-form" class="space-y-5">
+                <div>
+                  <label class="block text-sm font-inter text-gray-400 mb-2"
+                    >Seu Nome</label
+                  >
+                  <input
+                    type="text"
+                    id="sched-name"
+                    required
+                    class="w-full bg-brand-card border border-white/10 rounded-xl px-4 py-4 text-white font-inter focus:outline-none focus:border-brand-blue transition-colors"
+                    placeholder="Digite seu nome completo"
+                  />
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-sm font-inter text-gray-400 mb-2"
+                      >Dia Preferencial</label
+                    >
+                    <select
+                      id="sched-day"
+                      required
+                      class="w-full bg-brand-card border border-white/10 rounded-xl px-4 py-4 text-white font-inter focus:outline-none focus:border-brand-blue transition-colors appearance-none"
+                    >
+                      <option value="" disabled selected>Selecione</option>
+                      <option value="Segunda-feira">Segunda-feira</option>
+                      <option value="Terça-feira">Terça-feira</option>
+                      <option value="Quarta-feira">Quarta-feira</option>
+                      <option value="Quinta-feira">Quinta-feira</option>
+                      <option value="Sexta-feira">Sexta-feira</option>
+                      <option value="Sábado">Sábado</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-sm font-inter text-gray-400 mb-2"
+                      >Horário</label
+                    >
+                    <input
+                      type="time"
+                      id="sched-time"
+                      required
+                      class="w-full bg-brand-card border border-white/10 rounded-xl px-4 py-4 text-white font-inter focus:outline-none focus:border-brand-blue transition-colors"
+                    />
+                  </div>
+                </div>
+                <button
+                  type="submit"
+                  class="w-full flex items-center justify-center gap-2 bg-brand-blue text-black font-oswald text-xl px-8 py-5 rounded-xl hover:bg-white transition-all shadow-[0_0_20px_rgba(0,210,255,0.3)] mt-4"
+                >
+                  <i data-lucide="calendar"></i> Solicitar Agendamento
+                </button>
+              </form>
+            </div>
+
+            <!-- Location / Maps -->
+            <div class="fade-in-left flex flex-col h-full">
+              <h2
+                class="text-3xl font-oswald text-white mb-6 uppercase flex items-center gap-3"
+              >
+                <i data-lucide="map-pin" class="text-brand-blue"></i> Onde
+                Treinar
+              </h2>
+              <p class="text-brand-gray font-inter mb-6">
+                Atendimentos presenciais exclusivos nas principais academias de
+                <strong class="text-white">Piraju – SP</strong> e região.
+              </p>
+              <div
+                class="flex-grow w-full rounded-2xl overflow-hidden border border-white/10 relative min-h-[300px]"
+              >
+                <!-- Google Maps iFrame -->
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14695.69838038676!2d-49.388832!3d-23.19796!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94c1c9b6b7a2bbbf%3A0x7d25e01c9a0c64b!2sPiraju%2C%20SP!5e0!3m2!1spt-BR!2sbr!4v1700000000000!5m2!1spt-BR!2sbr"
+                  width="100%"
+                  height="100%"
+                  style="
+                    border: 0;
+                    filter: invert(90%) hue-rotate(180deg) brightness(80%)
+                      contrast(120%);
+                  "
+                  allowfullscreen=""
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  class="absolute inset-0"
+                >
+                </iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer
+      class="bg-black border-t border-white/10 pt-16 pb-8 relative overflow-hidden"
+    >
+      <div
+        class="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 h-1 bg-gradient-to-r from-transparent via-brand-blue to-transparent opacity-50"
+      ></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          class="grid md:grid-cols-3 gap-12 items-center mb-12 text-center md:text-left"
+        >
+          <div>
+            <a
+              href="#"
+              class="font-oswald text-3xl tracking-wider text-white flex items-center justify-center md:justify-start gap-2 mb-4"
+            >
+              PH<span class="text-brand-blue">VAZ</span>
+            </a>
+            <p
+              class="text-brand-gray font-inter text-sm max-w-xs mx-auto md:mx-0"
+            >
+              Transformando vidas através do movimento, disciplina e foco em
+              Piraju - SP.
+            </p>
+          </div>
+          <div class="flex flex-col items-center">
+            <h4 class="font-oswald text-white text-lg uppercase mb-4">
+              Links Rápidos
+            </h4>
+            <div class="space-y-2 flex flex-col">
+              <a
+                href="#sobre"
+                class="text-brand-gray hover:text-brand-blue font-inter text-sm transition-colors"
+                >Sobre</a
+              >
+              <a
+                href="#planos"
+                class="text-brand-gray hover:text-brand-blue font-inter text-sm transition-colors"
+                >Planos</a
+              >
+              <a
+                href="#avaliacao"
+                class="text-brand-gray hover:text-brand-blue font-inter text-sm transition-colors"
+                >Avaliação</a
+              >
+            </div>
+          </div>
+          <div class="flex flex-col items-center md:items-end">
+            <h4 class="font-oswald text-white text-lg uppercase mb-4">
+              Contato Direto
+            </h4>
+            <a
+              href="#"
+              onclick="openWhatsApp('Olá!')"
+              class="flex items-center gap-2 text-brand-gray hover:text-brand-blue font-inter mb-3 transition-colors"
+            >
+              <i data-lucide="message-circle" class="w-5 h-5"></i> +55 14
+              99874-7395
+            </a>
+            <a
+              href="https://instagram.com/personal_pedrohvaz"
+              target="_blank"
+              class="flex items-center gap-2 text-brand-gray hover:text-brand-blue font-inter transition-colors"
+            >
+              <i data-lucide="instagram" class="w-5 h-5"></i>
+              @personal_pedrohvaz
+            </a>
+          </div>
+        </div>
+
+        <!-- Direitos e Créditos Atualizados -->
+        <div
+          class="border-t border-white/10 pt-8 flex flex-col justify-center items-center gap-2"
+        >
+          <p
+            class="text-gray-500 font-inter text-xs text-center max-w-2xl leading-relaxed"
+          >
+            <strong class="text-brand-blue">Fluency Tech</strong> • Soluções
+            Criativas e Tecnológicas<br />
+            Desenvolvimento, Design e Sistemas Digitais.
+          </p>
+          <p class="text-gray-600 font-inter text-xs text-center mt-1">
+            &copy; <span id="year"></span> Fluency Tech. Todos os direitos
+            reservados.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- STICKY WHATSAPP BUTTON -->
+    <a
+      href="#"
+      onclick="
+        openWhatsApp('Olá Pedro, vim pelo site e gostaria de mais informações.')
+      "
+      class="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-[0_4px_20px_rgba(37,211,102,0.4)] hover:scale-110 transition-transform flex items-center justify-center group"
+    >
+      <i data-lucide="message-circle" class="w-7 h-7"></i>
+      <span
+        class="absolute right-full mr-4 bg-black/80 backdrop-blur-md text-white text-xs font-inter px-3 py-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none border border-white/10"
+      >
+        Fale comigo agora!
+      </span>
+    </a>
+
+    <!-- SCRIPTS MÁGICOS -->
+    <script>
+      // 0. Inicializa Lucide Icons
+      lucide.createIcons();
+      document.getElementById("year").innerText = "2026"; // Fixado para exibir 2026 como pedido
+
+      // 1. WhatsApp API Global
+      const phoneNumber = "5514998747395";
+      function openWhatsApp(message) {
+        window.open(
+          `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`,
+          "_blank",
+        );
+      }
+
+      // 2. Mobile Menu Logic
+      const menuBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const iconMenu = document.getElementById("icon-menu");
+      const iconClose = document.getElementById("icon-close");
+
+      menuBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+        mobileMenu.classList.toggle("flex");
+        iconMenu.classList.toggle("hidden");
+        iconClose.classList.toggle("hidden");
+      });
+
+      document.querySelectorAll(".mobile-link").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileMenu.classList.add("hidden");
+          mobileMenu.classList.remove("flex");
+          iconMenu.classList.remove("hidden");
+          iconClose.classList.add("hidden");
+        });
+      });
+
+      // 3. Navbar background on scroll
+      const navbar = document.getElementById("navbar");
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 50) {
+          navbar.classList.add(
+            "bg-black/90",
+            "backdrop-blur-md",
+            "shadow-lg",
+            "shadow-brand-blue/5",
+          );
+          navbar.classList.remove("bg-transparent", "py-6");
+          navbar.classList.add("py-4");
+        } else {
+          navbar.classList.remove(
+            "bg-black/90",
+            "backdrop-blur-md",
+            "shadow-lg",
+            "shadow-brand-blue/5",
+            "py-4",
+          );
+          navbar.classList.add("bg-transparent", "py-6");
+        }
+      });
+
+      // 4. Scroll Animations (Intersection Observer)
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            // Para contadores
+            if (entry.target.querySelector(".counter")) {
+              startCounters(entry.target);
+            }
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      document
+        .querySelectorAll(".fade-in-up, .fade-in-left, .fade-in-right")
+        .forEach((el) => observer.observe(el));
+
+      // 5. Animacao de Contadores
+      function startCounters(container) {
+        const counters = container.querySelectorAll(".counter");
+        counters.forEach((counter) => {
+          if (counter.dataset.animated) return;
+          counter.dataset.animated = true;
+          const target = +counter.getAttribute("data-target");
+          const duration = 2000;
+          const increment = target / (duration / 16);
+          let current = 0;
+
+          const updateCounter = () => {
+            current += increment;
+            if (current < target) {
+              counter.innerText = Math.ceil(current);
+              requestAnimationFrame(updateCounter);
+            } else {
+              counter.innerText = target;
+            }
+          };
+          updateCounter();
+        });
+      }
+
+      // 6. Slider de Resultados
+      let currentSlide = 0;
+      const sliderTrack = document.getElementById("slider-track");
+      const sliderItems = document.querySelectorAll(".slider-item");
+      const totalSlides = sliderItems.length;
+
+      function moveSlider(direction) {
+        currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
+        sliderTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+      }
+
+      // 7. Lógica do IMC
+      document
+        .getElementById("imc-form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const peso = parseFloat(document.getElementById("imc-peso").value);
+          const altura =
+            parseFloat(document.getElementById("imc-altura").value) / 100;
+
+          if (peso > 0 && altura > 0) {
+            const imc = (peso / (altura * altura)).toFixed(1);
+            document.getElementById("imc-number").innerText = imc;
+
+            let message = "";
+            let colorClass = "";
+            if (imc < 18.5) {
+              message = "Abaixo do peso ideal. Foco em ganho de massa magra.";
+              colorClass = "text-yellow-400";
+            } else if (imc < 24.9) {
+              message =
+                "Peso normal. Ideal focar em condicionamento e hipertrofia.";
+              colorClass = "text-green-400";
+            } else if (imc < 29.9) {
+              message =
+                "Sobrepeso. Momento ideal para iniciar um acompanhamento profissional.";
+              colorClass = "text-orange-400";
+            } else {
+              message =
+                "Obesidade. Recomenda-se avaliação completa e início de treinos orientados.";
+              colorClass = "text-red-400";
+            }
+
+            const msgEl = document.getElementById("imc-message");
+            msgEl.innerText = message;
+            msgEl.className = `text-center font-inter text-sm ${colorClass}`;
+
+            document.getElementById("imc-whatsapp").onclick = () =>
+              openWhatsApp(
+                `Fiz o teste de IMC no site. Meu IMC é ${imc}. Gostaria de agendar uma avaliação.`,
+              );
+
+            const resultDiv = document.getElementById("imc-result");
+            resultDiv.classList.remove("hidden");
+          }
+        });
+
+      // 8. Lógica do Quiz Fitness Detalhado (4 Passos)
+      let quizData = { goal: "", experience: "", frequency: "", obstacle: "" };
+
+      function handleQuiz(step, answer) {
+        if (step === 1) {
+          quizData.goal = answer;
+          document.getElementById("quiz-step-1").classList.add("hidden");
+          document.getElementById("quiz-step-2").classList.remove("hidden");
+        } else if (step === 2) {
+          quizData.experience = answer;
+          document.getElementById("quiz-step-2").classList.add("hidden");
+          document.getElementById("quiz-step-3").classList.remove("hidden");
+        } else if (step === 3) {
+          quizData.frequency = answer;
+          document.getElementById("quiz-step-3").classList.add("hidden");
+          document.getElementById("quiz-step-4").classList.remove("hidden");
+        } else if (step === 4) {
+          quizData.obstacle = answer;
+          document.getElementById("quiz-step-4").classList.add("hidden");
+          showQuizResult();
+        }
+      }
+
+      function showQuizResult() {
+        document.getElementById("quiz-result").classList.remove("hidden");
+
+        // Construir recomendação dinâmica baseada no maior obstáculo e objetivo
+        let recommendationText = `Para o seu foco em <strong class="text-white">${quizData.goal.toLowerCase()}</strong>, treinando <strong class="text-white">${quizData.frequency.split(" ")[0]} dias</strong> por semana, `;
+
+        if (quizData.obstacle === "Falta de disciplina e motivação") {
+          recommendationText +=
+            "o segredo será o acompanhamento de perto e cobrança para manter você na linha.";
+        } else if (quizData.obstacle === "Não saber como treinar direito") {
+          recommendationText +=
+            "uma avaliação técnica detalhada e prescrição exata dos exercícios farão a diferença.";
+        } else if (quizData.obstacle === "Estagnei e não vejo resultados") {
+          recommendationText +=
+            "precisamos de um choque metabólico e nova periodização para destravar sua evolução.";
+        } else {
+          recommendationText +=
+            "vamos adaptar os exercícios visando sua segurança e progresso constante sem dores.";
+        }
+
+        document.getElementById("quiz-recommendation").innerHTML =
+          recommendationText;
+
+        // Mensagem elaborada e mapeada pro WhatsApp
+        const waMsg = `Fiz o Diagnóstico de Treino no site!\n\n🎯 *Objetivo:* ${quizData.goal}\n💪 *Nível:* ${quizData.experience}\n📅 *Pode treinar:* ${quizData.frequency}\n🚧 *Maior desafio hoje:* ${quizData.obstacle}\n\nComo podemos estruturar meu plano a partir disso?`;
+
+        document.getElementById("quiz-wa-btn").onclick = () =>
+          openWhatsApp(waMsg);
+      }
+
+      function resetQuiz() {
+        quizData = { goal: "", experience: "", frequency: "", obstacle: "" };
+        document.getElementById("quiz-result").classList.add("hidden");
+        document.getElementById("quiz-step-1").classList.remove("hidden");
+        document.getElementById("quiz-step-2").classList.add("hidden");
+        document.getElementById("quiz-step-3").classList.add("hidden");
+        document.getElementById("quiz-step-4").classList.add("hidden");
+      }
+
+      // 9. Lógica Formulário de Agendamento
+      document
+        .getElementById("schedule-form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const name = document.getElementById("sched-name").value;
+          const day = document.getElementById("sched-day").value;
+          const time = document.getElementById("sched-time").value;
+
+          const msg = `Olá Pedro, me chamo ${name}. Gostaria de agendar uma avaliação para ${day} às ${time}.`;
+          openWhatsApp(msg);
+        });
+    </script>
+  </body>
+</html>
